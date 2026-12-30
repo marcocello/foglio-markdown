@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 // previous releases, local evidence and private test runs, even in Git.
 const files = [
   '.gitignore', '.vscodeignore', '.vscode/launch.json', '.vscode/tasks.json',
+  '.github/workflows/build.yml', '.github/workflows/release.yml',
   '.github/ISSUE_TEMPLATE/bug_report.md', '.github/ISSUE_TEMPLATE/feature_request.md',
   '.github/ISSUE_TEMPLATE/config.yml', '.github/pull_request_template.md',
   'CHANGELOG.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md', 'LICENSE', 'README.md', 'SECURITY.md',

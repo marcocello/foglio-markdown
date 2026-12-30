@@ -24,4 +24,23 @@ By contributing, you agree to license your contributions under the [MIT License]
 
 Check the version in the manifest, lockfile and changelog. Run `npm ci`, `npm audit` and `npm run release`. Extract `dist/foglio-source.zip` in an empty directory and repeat both commands there. Install the rebuilt `dist/foglio.vsix` in an isolated profile. Verify the toolbar, a saved list, a local diagram and both export formats.
 
-Before a marketplace release, confirm control of the publisher namespace and set the repository URL to the public Foglio repository. The build never creates accounts, pushes commits or uploads packages.
+### GitHub Actions
+
+Branch pushes and pull requests run [Build Foglio](.github/workflows/build.yml) with read-only repository access. Download the artifact from the run summary to get `foglio.vsix` and `foglio-source.zip`. After a local build, run `node test/workflows.mjs` with Ruby, Bash and sha256sum to check the release commands offline.
+
+### Connect the Marketplace once
+
+1. In GitHub, open **Settings → Environments**. Create the `marketplace` environment. In **Deployment branches and tags**, choose **Selected branches and tags**. Add a **Tag** rule for `v*.*.*`. Leave branches out of the rule.
+2. In [Manage Publishers & Extensions](https://marketplace.visualstudio.com/manage/publishers/marcocello/trustedpublishing), select **Trusted Publishing → Create**. Select **GitHub Actions**. Use owner `marcocello`, repository `foglio-markdown`, workflow `release.yml` and environment `marketplace`. Name the policy `Foglio releases`.
+3. Check all four values before creating the policy. Only the Marketplace job requests a short-lived OIDC credential. Keep publisher tokens out of the repository.
+
+### Publish a stable version
+
+1. Select an unused version. For example, run `npm version 1.1.1 --no-git-tag-version` for version 1.1.1. Update the changelog and run the checks above.
+2. Commit the changes and push them to `main`. Wait for the build to pass. Check that the release commit includes every screenshot referenced by the README.
+3. Tag that commit with the exact version, for example `git tag v1.1.1`. Pushing the tag with `git push origin refs/tags/v1.1.1` starts [Release Foglio](.github/workflows/release.yml). This publishes publicly.
+4. Check the [GitHub Release](https://github.com/marcocello/foglio-markdown/releases) and the [Marketplace listing](https://marketplace.visualstudio.com/items?itemName=marcocello.foglio-markdown). Microsoft validates each upload before users can install it.
+
+The release workflow builds once, checks that the tag matches the package, then verifies both file digests before creating the GitHub Release. It checks the VSIX again before uploading it to Microsoft. Other tags only run the build.
+
+If Marketplace submission fails after GitHub creates the release, check the publisher dashboard first. If the version is absent, fix the policy or environment and choose **Re-run failed jobs** in Actions. Re-running the entire workflow stops at the existing GitHub Release. For a wrong version or a changed package, use a fresh version and tag.
