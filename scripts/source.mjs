@@ -12,6 +12,7 @@ const files = [
   'package.json', 'package-lock.json', 'tsconfig.json',
   'docs/manual-test.md', 'docs/serializer-regression.md', 'docs/math-sample.md', 'docs/demo-showcase.md',
   'docs/fixtures/bpmn-2-example.drawio', 'docs/fixtures/plain.svg', 'docs/fixtures/sample.drawio.svg',
+  'images/marketplace/visual-editing.png', 'images/marketplace/drawio-save.png', 'images/marketplace/light-theme.png',
   'images/foglio.png', 'images/foglio.svg',
   'licenses/README.md', 'licenses/KaTeX-OFL-1.1.txt', 'licenses/remark-math-6.0.0.txt',
 ];

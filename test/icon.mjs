@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 const read = file => execFileSync('unzip',['-p','dist/foglio.vsix',file]);
 const manifest = JSON.parse(read('extension/package.json'));
-assert.equal(manifest.displayName,'Foglio Markdown');
+assert.equal(manifest.displayName,'Foglio — Visual Markdown Editor');
 assert.equal(manifest.contributes.customEditors[0].displayName,'Foglio');
 assert.equal(manifest.icon,'images/foglio.png');
 assert.equal(manifest.contributes.commands.find(c=>c.command==='foglio.openEditor').icon,'images/foglio.svg');
@@ -19,5 +19,5 @@ assert.match(manifest.description, /PDF.*HTML/i);
 assert(read('extension.vsixmanifest').toString().includes(manifest.description));
 assert.match(details, /^## Get started$/m);
 assert.match(details, /^## Export to PDF or HTML$/m);
-assert.equal(details.trim(),readFileSync('README.md','utf8').trim());
+assert.equal(details.trim(),readFileSync('dist/marketplace.md','utf8').trim());
 console.log('Packaged English summary and Details page verified');

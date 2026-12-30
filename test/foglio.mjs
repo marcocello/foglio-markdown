@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 
+const showcase=process.argv.includes('--showcase');
 const widthFallback=process.argv.includes('--width-unregistered');
 const widthSync=widthFallback || process.argv.includes('--width-sync');
 const reading=process.argv.includes('--reading');
@@ -18,12 +19,14 @@ const base = mkdtempSync(join(tmpdir(), 'foglio-test-'));
 const profile = join(base, 'profile');
 const extensions = join(base, 'extensions');
 const folder = join(base, 'notes');
-const file = join(folder, 'Consegna.md');
+const file = join(folder, showcase ? 'Release.md' : 'Consegna.md');
 const settings = join(profile, 'User', 'settings.json');
 const second = join(folder, 'Second.md');
 const workspace = join(folder, '.vscode', 'settings.json');
 for (const d of [join(profile,'User'), extensions, folder]) mkdirSync(d, { recursive:true });
 writeFileSync(settings, JSON.stringify({
+  ...(showcase ? {'workbench.colorTheme':'Dark Modern','editor.minimap.enabled':false,
+    'workbench.editor.enablePreview':false, 'editor.fontSize':15, 'breadcrumbs.enabled':false} : {}),
   ...(codeTheme ? {'workbench.colorTheme':process.env.FOGLIO_HOST_THEME || 'Dark Modern',
     'foglio.previewTheme':process.env.FOGLIO_CODE_THEME || 'light'} : {}),
   ...(process.env.FOGLIO_EXPORT || process.env.FOGLIO_RESIZE || process.env.FOGLIO_BLOCK ? {'window.dialogStyle':'custom','files.simpleDialog.enable':true,'files.autoSave':'off'} : {}),
@@ -53,7 +56,7 @@ const diagram = width => '<mxfile><diagram name="Page-1"><mxGraphModel><root><mx
 const xml = join(folder, 'stato lavoro.drawio');
 writeFileSync(xml,diagram(200));
 writeFileSync(join(folder,'badge.drawio.svg'),'<svg xmlns="http://www.w3.org/2000/svg" width="116" height="22"><text x="0" y="17" fill="#458579">Documento</text></svg>');
-const live = process.env.FOGLIO_LIVE === '1';
+const live = showcase || process.env.FOGLIO_LIVE === '1';
 const svg = join(folder, 'plain.svg');
 const vector = width => '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="32"><rect width="100%" height="32" fill="#1874ac"/></svg>';
 if (live) {
@@ -69,6 +72,10 @@ if (live) {
 }
 const source = ['# Consegna','Verifica finale','[Flusso](<stato lavoro.drawio>)','```mermaid\nflowchart LR\n  A[Bozza] --> B[Invio]\n```','![Stato](badge.drawio.svg)','[Allegato](manca.drawio)', ...(live?['![SVG](plain.svg)','![Secondo](second.drawio)','![Processo](process.drawio)']:[])].join('\n\n')+'\n';
 writeFileSync(file,source);
+if (showcase) {
+  const {prepareShowcase}=await import('./showcase.mjs');
+  prepareShowcase(folder,file);
+}
 if (widthSync) {
   writeFileSync(second,'# Second note\n\nPage width test.\n');
   mkdirSync(join(folder,'.vscode'));
@@ -117,6 +124,10 @@ async function run() {
   };
   page.on('response',r=>{if(r.status()===403) console.log('unavailable',new URL(r.url()).pathname.split('/').pop())});
   page.on('console',m=>{ if(/\[Foglio\]|Refused to|Failed to load|security policy/i.test(m.text()))console.log(m.text().slice(0,320)) });
+  if (showcase) {
+    const {captureShowcase}=await import('./showcase.mjs');
+    return captureShowcase({page,openFoglio,until,resize,folder,file,base});
+  }
   if (widthSync) {
     const {checkWidthSync}=await import('./width-sync.mjs');
     return checkWidthSync({widthFallback,page,openFoglio,until,shot,resize,settings,workspace,file,second});

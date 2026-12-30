@@ -1,10 +1,12 @@
-# Foglio Markdown for VS Code
+# Foglio — Visual Markdown Editor for VS Code
 
-Foglio is a **visual Markdown editor (WYSIWYG)** for VS Code with **live draw.io diagrams** and a **light theme** that works independently of your code editor.
+**Edit the page you’d normally preview.** Click a heading, type in a table cell or select a phrase to format it. Foglio shows the rendered Markdown as you write (WYSIWYG) and saves a plain `.md` file.
 
-- **Edit the page you’d normally preview.** Click a heading, type in a table cell or select a word to make it bold. You edit the rendered Markdown in one tab and save a plain `.md` file.
-- **Save in draw.io and see the change in Markdown.** Link the original `.drawio` file. Foglio refreshes the diagram in place whenever you save it. No image exports or manual reloads.
-- **Keep your code dark and your documents light.** Foglio opens on a light page by default, even when VS Code uses a dark theme. Switch the page to dark mode with one click.
+**Live draw.io diagrams** update when you save the original file. **Light mode** keeps your document bright even when your code editor is dark.
+
+![Foglio’s formatting toolbar above selected text, with an editable table and a draw.io diagram marked Pending](images/marketplace/visual-editing.png)
+
+[View on GitHub](https://github.com/marcocello/foglio-markdown#readme) · [Report an issue](https://github.com/marcocello/foglio-markdown/issues) · [Changelog](https://github.com/marcocello/foglio-markdown/blob/main/CHANGELOG.md)
 
 ## Get started
 
@@ -14,21 +16,29 @@ Foglio is a **visual Markdown editor (WYSIWYG)** for VS Code with **live draw.io
 
 Foglio leaves your default Markdown editor unchanged.
 
-## Use draw.io diagrams in Markdown
+## Save in draw.io and see the change in Markdown
 
-Install [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio) to preview and edit diagrams inside VS Code. Open a trusted workspace and save a diagram as `workflow.drawio` beside your Markdown file.
+Install [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio) to preview and edit diagrams inside VS Code. In a trusted workspace, save a diagram as `review.drawio` beside your Markdown file.
 
-In the Markdown source, put this link on its own line with a blank line above and below it.
+Put this link on its own line in the Markdown source, with a blank line above and below it.
 
 ```markdown
-[Workflow](workflow.drawio)
+[Approval workflow](review.drawio)
 ```
 
-Foglio shows the first page of the diagram right in your document. Click the arrow on the preview to open the original in draw.io. Change a label from **Draft** to **Approved** and save the diagram. You’ll see **Approved** in Foglio. The Markdown link stays the same.
+Foglio shows the first page of the diagram. Click the arrow on the preview to open the original in draw.io. Change **Pending** to **Approved** and save. Foglio refreshes the diagram in place. The Markdown link stays the same, and you can skip the image export.
+
+![After saving review.drawio, the third step in the same Markdown document reads Approved](images/marketplace/drawio-save.png)
 
 You can also insert the diagram from Foglio. Click **+** on a blank line and choose **Image or attachment**.
 
 If the VS Code viewer is unavailable, Foglio can use [draw.io Desktop](https://www.drawio.com/) to generate previews. This can take a few seconds per file. For readers that only display images, use `.drawio.svg` or `.drawio.png`.
+
+## Keep your code dark and your documents light
+
+Foglio opens on a light page by default. Click the moon to switch just the document to dark mode. To follow VS Code’s theme, set `foglio.previewTheme` to `system`.
+
+![Release.md open in Foglio’s light theme beside release.ts in VS Code’s dark theme](images/marketplace/light-theme.png)
 
 ## Reading and editing
 
@@ -40,7 +50,6 @@ On a blank line, use **+** in the margin to start a new block. The same menu let
 
 - **Font and size.** Open **Aa** and choose **System**, **Serif** or **Monospace**. The size ranges from 12 to 24 px. Reset restores the system font at 16 px. Foglio keeps the size and category in your VS Code profile. The exact face depends on macOS, Windows or Linux. Reading preferences leave the Markdown unchanged.
 - **Page width.** By default, Foglio centers the text in a column up to 900 pixels wide, like VS Code's Markdown Editor. Click the outward arrows to use the full editor width. Click the inward arrows to return to the centered page. The change applies to open Foglio tabs and new documents. Like the theme, `foglio.pageWidth` uses your VS Code profile unless you have a workspace override. Choose `standard` or `full` in Settings. If VS Code has not registered the setting yet, Foglio saves the width in your profile and transfers it to Settings on a later launch.
-- **Theme.** Click the moon or sun to switch between light and dark. When VS Code is dark, Foglio uses its editor colors in dark mode. Set `foglio.previewTheme` to `system` to follow VS Code.
 - **Table width.** Tables use 100% of the text area by default and stay centered when resized. Drag the left edge, right edge or any corner of a Markdown or standalone HTML table to set its width from 40% to 100%. The handles appear while dragging or using the keyboard. Double-click either edge or any corner to reset. With the grip focused, use the arrow keys for 5% steps, Shift and an arrow for 1%, or Enter to reset.
 - **Column width.** Columns fit their content automatically. Drag an inner divider to adjust individual columns. Double-click a divider to restore automatic sizing for that table.
 
@@ -124,7 +133,8 @@ Foglio uses English for its menus, messages and tooltips. VS Code controls the l
 Use Node.js 22.22.2 or newer in the 22.x series, 24.15 or newer in the 24.x series, or 26.x. Run `npm ci`, `npm run typecheck` and `npm run build`. Press **F5** in VS Code to launch an Extension Development Host.
 
 - `npm run test:roundtrip` checks that saving preserves Markdown.
-- `npm run package:vsix` creates `dist/foglio.vsix`.
+- `npm run package:vsix` creates `dist/foglio.vsix`. The packaged README loads its screenshots from GitHub. Push the images in `images/marketplace/` to `main` before publishing the VSIX.
+- On macOS with Draw.io Integration installed, run `node test/foglio.mjs --showcase` after packaging to capture the three screenshots in a temporary directory.
 - `npm run release` runs local checks and creates the VSIX and source ZIP. It requires the `zip` and `unzip` commands. It does not publish anything.
 - After packaging, run `npm run test:reading` to check the toolbar and fonts in a temporary VS Code desktop profile. Set `VSCODE_BIN` if VS Code is installed outside the default location.
 - `npm run test:ui` checks the extension in temporary VS Code profiles on macOS with draw.io Desktop and Draw.io Integration installed.

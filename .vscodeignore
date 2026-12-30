@@ -10,7 +10,6 @@
 !dist/KaTeX_*.woff2
 !package.json
 !LICENSE
-!README.md
 !CHANGELOG.md
 !dist/THIRD_PARTY_NOTICES.txt
 !images/foglio.png

@@ -1,5 +1,10 @@
 # Changelog
 
+## Foglio Markdown 1.1.0
+
+- Find Foglio under **Foglio — Visual Markdown Editor**. The extension ID and your settings stay the same.
+- See visual editing, a draw.io update and light mode beside dark code in the README. Open the source and issue tracker directly from the extension page.
+
 ## Foglio Markdown 1.0.47
 
 - Load syntax highlighting for each programming language when a code block needs it. Package only the WOFF2 versions of the math fonts.

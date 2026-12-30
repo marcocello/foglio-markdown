@@ -93,6 +93,9 @@ if (watch) {
     if (/^[\w-]+-[A-Z0-9]{8}\.js(?:\.map)?$/.test(name) && !outputs.has(path)) unlinkSync(path);
   }
   writeNotices(results);
+  // Limit URL rewriting to screenshots. The README also teaches relative Markdown links.
+  const raw = 'https://raw.githubusercontent.com/marcocello/foglio-markdown/main/';
+  writeFileSync('dist/marketplace.md', read('README.md').replaceAll('](images/marketplace/', '](' + raw + 'images/marketplace/'));
 }
 
 function writeNotices(results) {

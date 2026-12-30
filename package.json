@@ -1,9 +1,9 @@
 {
   "name": "foglio-markdown",
-  "displayName": "Foglio Markdown",
+  "displayName": "Foglio — Visual Markdown Editor",
   "icon": "images/foglio.png",
-  "description": "Edit Markdown visually with resizable tables, Mermaid and draw.io previews, and PDF or HTML export.",
-  "version": "1.0.47",
+  "description": "Edit rendered Markdown in VS Code. See draw.io diagrams update on save, use a light theme in a dark editor and export to PDF or HTML.",
+  "version": "1.1.0",
   "publisher": "marcocello",
   "license": "MIT",
   "engines": {
@@ -15,10 +15,13 @@
   ],
   "keywords": [
     "markdown",
-    "milkdown",
-    "mermaid",
+    "wysiwyg",
     "drawio",
-    "wysiwyg"
+    "draw.io",
+    "visual editor",
+    "live preview",
+    "light theme",
+    "mermaid"
   ],
   "activationEvents": [
     "onCustomEditor:foglio.editor",
@@ -123,12 +126,12 @@
     "test": "npm run test:roundtrip && npm run test:extension",
     "compile": "npm run build",
     "vscode:prepublish": "npm run build",
-    "package:vsix": "vsce package --no-rewrite-relative-links --allow-missing-repository --no-dependencies --out dist/foglio.vsix",
+    "package:vsix": "vsce package --readme-path dist/marketplace.md --no-rewrite-relative-links --no-dependencies --out dist/foglio.vsix",
     "test:reading": "node test/foglio.mjs --reading",
     "test:code-theme": "node test/foglio.mjs --code-theme",
     "test:ui": "npm run package:vsix && FOGLIO_LIVE=1 node test/foglio.mjs && FOGLIO_LIVE=0 node test/foglio.mjs",
     "test:package": "node test/icon.mjs && node test/release.mjs",
-    "release": "npm run typecheck && npm run test:roundtrip && node test/media-host.mjs && node test/export-host.mjs && node test/safety.mjs && npm run package:vsix && npm run test:package && node scripts/source.mjs"
+    "release": "npm run typecheck && npm run test:roundtrip && node test/media-host.mjs && node test/export-host.mjs && node test/safety.mjs && npm run package:vsix && npm run test:package && node scripts/source.mjs && node test/marketplace.mjs"
   },
   "dependencies": {
     "@codemirror/language": "6.12.3",
@@ -175,5 +178,13 @@
     "prosemirror-view": "1.42.4",
     "glob": "15.0.10",
     "minimatch": "11.0.22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marcocello/foglio-markdown.git"
+  },
+  "homepage": "https://github.com/marcocello/foglio-markdown#readme",
+  "bugs": {
+    "url": "https://github.com/marcocello/foglio-markdown/issues"
   }
 }

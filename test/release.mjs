@@ -46,7 +46,7 @@ for (const path of fonts) {
 assert.match(read('dist/pdf.js').toString().slice(0, 1300), /Copyright 2024 Mozilla Foundation/);
 assert.deepEqual(read('dist/pdf.worker.js'), readFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs'));
 const guide = read('readme.md').toString();
-assert.equal(guide, readFileSync('README.md', 'utf8'));
+assert.equal(guide.replaceAll('https://raw.githubusercontent.com/marcocello/foglio-markdown/main/images/marketplace/', 'images/marketplace/'), readFileSync('README.md', 'utf8'));
 for (const label of ['Image or attachment', 'System', 'Monospace', 'Caption', 'Apply', 'Export']) {
   assert(guide.includes(label),label);
 }
