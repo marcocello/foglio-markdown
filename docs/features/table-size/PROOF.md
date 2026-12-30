@@ -1,0 +1,3 @@
+# Verify table sizing on desktop
+
+Run proof/run.sh in a temporary VS Code profile. For T1–T3, test/table-size.mjs measures rendered tables against the text area, drags both edges and all four corners by their actual table coordinates, checks another table and reopens the file. Check that hovering over a cell, edge or corner leaves the outer controls hidden. Verify the controls appear during drag and keyboard use. Check full width on first open and after reset, keyboard controls, header colors, narrow layouts and unchanged bytes. The export journey in test/export.mjs checks the default width in light HTML and its print layout, and a custom width in dark HTML and PDF. The existing column and reading journeys run as regressions.

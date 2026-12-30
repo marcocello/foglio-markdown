@@ -1,0 +1,49 @@
+## Whitelist-style monorepo ignore.
+## Ignore by default, then allow source/config/docs file types explicitly.
+
+# 1. Ignore everything.
+*
+
+# 2. Allow Git to descend into directories.
+!*/
+
+# 3. Allow repo metadata and source files.
+!.gitignore
+!README*
+!*.md
+!*.py
+
+!*.ts
+!*.css
+!*.mjs
+!*.cjs
+!*.json
+!*.sh
+!*.png
+!images/foglio.svg
+!*.drawio
+!LICENSE
+!licenses/*.txt
+!docs/fixtures/*.svg
+!.vscodeignore
+!*.yml
+# 4. Block generated, local, secret, and runtime artifacts.
+.git/
+.venv/
+node_modules/
+vendor/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.next/
+dist/
+build/
+coverage/
+
+.vscode-test/
+*.vsix
+**/runs/
+docs/features/*/completion.json
+docs/features/status.json
+.DS_Store
